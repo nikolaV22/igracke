@@ -1,0 +1,40 @@
+@use '../../../app/styles/variables' as *;
+
+.owl-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.owl {
+  .owl-icon {
+    font-size: 3rem;
+    display: block;
+  }
+}
+
+.speech-bubble {
+  background: $color-gold-light;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  position: relative;
+  max-width: 250px;
+  box-shadow: $shadow-card;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 15px;
+    border: 8px solid transparent;
+    border-right-color: $color-gold-light;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: $color-text;
+    font-style: italic;
+  }
+}
