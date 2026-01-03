@@ -1,0 +1,7 @@
+<div class="stars-container" [class.readonly]="readonly" [class.small]="size === 'small'" [class.large]="size === 'large'" (mouseleave)="onStarLeave()">
+  @for (star of stars; track star) {
+    <mat-icon (mouseenter)="onStarHover(star)" (click)="onStarClick(star)">
+      {{ getStarIcon(star) }}
+    </mat-icon>
+  }
+</div>
