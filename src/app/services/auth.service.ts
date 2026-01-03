@@ -28,6 +28,10 @@ export class AuthService {
     return this.isLoggedIn.asObservable();
   }
 
+  isAuthenticated(): boolean {
+    return this.isLoggedIn.value;
+  }
+
   login(credentials: LoginCredentials): Observable<{ success: boolean; message: string; user?: User }> {
     const user = this.users.find(
       u => u.email === credentials.email && u.password === credentials.password

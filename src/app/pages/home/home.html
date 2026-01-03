@@ -1,37 +1,105 @@
-<app-book-layout [currentPage]="1">
-  <div leftPage>
-    <app-owl-helper message="Dobrodosao u Carobnu Kutiju! Izaberi kraljevstvo ili pretrazi igracke."></app-owl-helper>
-
-    <div class="search-section">
-      <mat-form-field appearance="outline" class="search-field">
-        <mat-label>Pretrazi sve igracke</mat-label>
-        <input matInput [(ngModel)]="searchQuery" (keyup.enter)="onSearch()" placeholder="Sta trazis?">
-        <button mat-icon-button matSuffix (click)="onSearch()">
-          <mat-icon>search</mat-icon>
-        </button>
-      </mat-form-field>
-    </div>
-
-    <div class="quick-links">
-      <h3 class="section-title">Brzi filteri</h3>
-      <a [routerLink]="['/search']" [queryParams]="{ageMax: 3}" class="quick-link">Za bebe (0-3)</a>
-      <a [routerLink]="['/search']" [queryParams]="{ageMin: 3, ageMax: 6}" class="quick-link">Za malisane (3-6)</a>
-      <a [routerLink]="['/search']" [queryParams]="{ageMin: 6, ageMax: 12}" class="quick-link">Za skolarce (6-12)</a>
-      <a [routerLink]="['/search']" [queryParams]="{ratingMin: 4}" class="quick-link">Najbolje ocenjene</a>
-    </div>
-  </div>
-
+<app-book-layout [currentPage]="1" [showLeftPage]="false">
   <div rightPage>
-    <h2 class="chapter-title">Mapa Kraljevstava</h2>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">Dobrodošli u Čarobnu Kutiju</h1>
+        <p class="hero-subtitle">Pronađite savršenu igračku za vaše mališane</p>
 
-    <div class="kingdom-grid">
-      @for (kingdom of kingdoms; track kingdom.id) {
-        <a [routerLink]="['/kingdom', kingdom.id]" class="kingdom-card">
-          <span class="kingdom-icon">{{ kingdom.icon }}</span>
-          <h3 class="kingdom-name">{{ kingdom.name }}</h3>
-          <p class="kingdom-desc">{{ kingdom.description }}</p>
-        </a>
+        <div class="search-box">
+          <mat-icon class="search-icon">search</mat-icon>
+          <input
+            type="text"
+            [(ngModel)]="searchQuery"
+            (keyup.enter)="onSearch()"
+            placeholder="Pretražite igračke..."
+            class="search-input"
+          >
+          <button class="search-btn" (click)="onSearch()">Pretraži</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section">
+      <div class="categories-scroll">
+        <button
+          class="category-chip"
+          [class.active]="selectedKingdom === null"
+          (click)="selectKingdom(null)"
+        >
+          Sve igračke
+        </button>
+        @for (kingdom of kingdoms; track kingdom.id) {
+          <button
+            class="category-chip"
+            [class.active]="selectedKingdom === kingdom.id"
+            (click)="selectKingdom(kingdom.id)"
+          >
+            <span class="chip-icon">{{ kingdom.icon }}</span>
+            {{ kingdom.name }}
+          </button>
+        }
+      </div>
+    </section>
+
+    <!-- Best Rated Section -->
+    @if (!selectedKingdom) {
+      <section class="products-section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <mat-icon class="title-icon">star</mat-icon>
+            Najbolje ocenjene
+          </h2>
+          <a routerLink="/search" [queryParams]="{ratingMin: 4}" class="see-all">
+            Prikaži sve <mat-icon>arrow_forward</mat-icon>
+          </a>
+        </div>
+
+        @if (bestRatedToys$ | async; as toys) {
+          <div class="products-grid stagger-container">
+            @for (toy of toys; track toy.id) {
+              <app-toy-card [toy]="toy" (addToCart)="onAddToCart($event)"></app-toy-card>
+            }
+          </div>
+        }
+      </section>
+    }
+
+    <!-- All Products / Filtered by Category -->
+    <section class="products-section">
+      <div class="section-header">
+        <h2 class="section-title">
+          @if (selectedKingdom) {
+            <span class="title-icon-emoji">{{ getKingdomIcon(selectedKingdom) }}</span>
+            {{ getKingdomName(selectedKingdom) }}
+          } @else {
+            <mat-icon class="title-icon">toys</mat-icon>
+            Sve igračke
+          }
+        </h2>
+        @if (selectedKingdom) {
+          <button class="clear-filter" (click)="selectKingdom(null)">
+            <mat-icon>close</mat-icon>
+            Poništi filter
+          </button>
+        }
+      </div>
+
+      @if (allToys$ | async; as toys) {
+        @if (toys.length > 0) {
+          <div class="products-grid stagger-container">
+            @for (toy of toys; track toy.id) {
+              <app-toy-card [toy]="toy" (addToCart)="onAddToCart($event)"></app-toy-card>
+            }
+          </div>
+        } @else {
+          <div class="no-products">
+            <span class="no-products-icon">🔍</span>
+            <p>Nema igračaka u ovoj kategoriji</p>
+          </div>
+        }
       }
-    </div>
+    </section>
   </div>
 </app-book-layout>

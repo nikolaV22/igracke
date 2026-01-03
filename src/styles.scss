@@ -84,13 +84,94 @@ html, body {
 .mat-mdc-card {
   background: $color-paper !important;
   border: 1px solid $color-paper-dark;
+  transition: all 0.3s ease;
 }
 
 .mat-mdc-raised-button.mat-primary {
-  background: $color-burgundy !important;
+  background: linear-gradient(135deg, $color-burgundy, $color-burgundy-dark) !important;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  box-shadow: 0 4px 15px rgba($color-burgundy, 0.3) !important;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba($color-burgundy, 0.4) !important;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.mat-mdc-outlined-button {
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    background: rgba($color-burgundy, 0.08) !important;
+  }
 }
 
 .mat-mdc-snack-bar-container {
   --mdc-snackbar-container-color: #{$color-background-light};
   --mdc-snackbar-supporting-text-color: #{$color-paper};
+
+  .mdc-snackbar__surface {
+    border-radius: 12px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+  }
+}
+
+// Form field enhancements
+.mat-mdc-form-field {
+  .mat-mdc-text-field-wrapper {
+    transition: box-shadow 0.3s ease;
+  }
+
+  &.mat-focused .mat-mdc-text-field-wrapper {
+    box-shadow: 0 0 0 3px rgba($color-gold, 0.15);
+  }
+}
+
+// Chip enhancements
+.mat-mdc-chip {
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Dialog enhancements
+.mat-mdc-dialog-container {
+  .mdc-dialog__surface {
+    border-radius: 16px !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+  }
+}
+
+// Tooltip styling
+.mat-mdc-tooltip {
+  .mdc-tooltip__surface {
+    background: $color-background-light !important;
+    color: $color-paper !important;
+    font-size: 0.8rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+}
+
+// Icon button hover
+.mat-mdc-icon-button {
+  transition: all 0.3s ease !important;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+// Focus visible outlines for accessibility
+*:focus-visible {
+  outline: 2px solid $color-gold;
+  outline-offset: 2px;
 }

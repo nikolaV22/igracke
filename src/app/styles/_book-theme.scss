@@ -15,7 +15,7 @@
   background: $color-paper;
   border-radius: $book-radius;
   box-shadow: $shadow-book;
-  max-width: 1200px;
+  max-width: 1400px;
   width: 100%;
   min-height: 80vh;
   position: relative;
@@ -26,14 +26,6 @@
   padding: $page-padding;
   position: relative;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-
-  &.left-page {
-    border-right: 1px solid $color-paper-dark;
-  }
-
-  &.right-page {
-    border-left: 1px solid $color-paper-dark;
-  }
 }
 
 // Typography

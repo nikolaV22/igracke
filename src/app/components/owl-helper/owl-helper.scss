@@ -5,22 +5,36 @@
   align-items: flex-start;
   gap: 1rem;
   margin-bottom: 1.5rem;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .owl {
   .owl-icon {
     font-size: 3rem;
     display: block;
+    animation: owlBounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
   }
 }
 
+@keyframes owlBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
 .speech-bubble {
-  background: $color-gold-light;
+  background: linear-gradient(135deg, $color-gold-light, lighten($color-gold-light, 5%));
   padding: 1rem 1.25rem;
   border-radius: 12px;
   position: relative;
   max-width: 250px;
-  box-shadow: $shadow-card;
+  box-shadow: $shadow-card, 0 0 0 2px rgba($color-gold, 0.3);
+  border: 1px solid rgba($color-gold, 0.4);
 
   &::before {
     content: '';
@@ -36,5 +50,6 @@
     font-size: 0.95rem;
     color: $color-text;
     font-style: italic;
+    line-height: 1.5;
   }
 }

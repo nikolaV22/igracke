@@ -8,24 +8,88 @@
   align-items: center;
   justify-content: center;
   padding: 2rem;
+  position: relative;
+  overflow: hidden;
+
+  // Animated background gradients
   background-image:
-    radial-gradient(circle at 20% 50%, rgba($color-gold, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 80% 50%, rgba($color-burgundy, 0.1) 0%, transparent 50%);
+    radial-gradient(circle at 20% 50%, rgba($color-gold, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba($color-burgundy, 0.12) 0%, transparent 50%);
+
+  // Floating particles
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: floatGlow 8s ease-in-out infinite;
+  }
+
+  &::before {
+    background: rgba($color-gold, 0.15);
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+
+  &::after {
+    background: rgba($color-burgundy, 0.15);
+    bottom: 10%;
+    right: 10%;
+    animation-delay: 4s;
+  }
+}
+
+@keyframes floatGlow {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(30px, -30px) scale(1.1);
+    opacity: 0.8;
+  }
 }
 
 .book-cover {
   cursor: pointer;
   perspective: 1500px;
+  position: relative;
+  z-index: 1;
 
-  &:hover .cover-front { transform: rotateY(-5deg); }
+  &:hover .cover-front {
+    transform: rotateY(-8deg) scale(1.02);
+    box-shadow:
+      $shadow-book,
+      inset 0 0 60px rgba(0, 0, 0, 0.3),
+      0 0 60px rgba($color-gold, 0.2);
+  }
+
+  &:hover .cover-decoration {
+    border-color: lighten($color-gold, 10%);
+  }
+
+  &:hover .cover-icon {
+    animation-play-state: paused;
+    transform: scale(1.2) rotate(5deg);
+  }
+
   &.opening .cover-front {
     animation: openCover 0.8s ease-in forwards;
   }
 }
 
 @keyframes openCover {
-  0% { transform: rotateY(0); }
-  100% { transform: rotateY(-120deg); opacity: 0; }
+  0% {
+    transform: rotateY(0);
+  }
+  100% {
+    transform: rotateY(-120deg);
+    opacity: 0;
+  }
 }
 
 .cover-front {
@@ -37,11 +101,12 @@
   position: relative;
   transform-origin: left center;
   transform-style: preserve-3d;
-  transition: transform 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   display: flex;
   align-items: center;
   justify-content: center;
 
+  // Texture overlay
   &::before {
     content: '';
     position: absolute;
@@ -50,6 +115,28 @@
     border-radius: inherit;
     pointer-events: none;
   }
+
+  // Shine effect on hover
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(white, 0.1),
+      transparent
+    );
+    transition: left 0.6s ease;
+    pointer-events: none;
+  }
+
+  .book-cover:hover &::after {
+    left: 150%;
+  }
 }
 
 .cover-decoration {
@@ -57,11 +144,35 @@
   width: 60px;
   height: 60px;
   border: 3px solid $color-gold;
+  transition: all 0.3s ease;
 
-  &.top-left { top: 20px; left: 20px; border-right: none; border-bottom: none; }
-  &.top-right { top: 20px; right: 20px; border-left: none; border-bottom: none; }
-  &.bottom-left { bottom: 20px; left: 20px; border-right: none; border-top: none; }
-  &.bottom-right { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+  &.top-left {
+    top: 20px;
+    left: 20px;
+    border-right: none;
+    border-bottom: none;
+  }
+
+  &.top-right {
+    top: 20px;
+    right: 20px;
+    border-left: none;
+    border-bottom: none;
+  }
+
+  &.bottom-left {
+    bottom: 20px;
+    left: 20px;
+    border-right: none;
+    border-top: none;
+  }
+
+  &.bottom-right {
+    bottom: 20px;
+    right: 20px;
+    border-left: none;
+    border-top: none;
+  }
 }
 
 .cover-content {
@@ -74,11 +185,17 @@
   display: block;
   margin-bottom: 1rem;
   animation: float 3s ease-in-out infinite;
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 .cover-title {
@@ -88,6 +205,20 @@
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
   margin: 0 0 0.5rem;
   letter-spacing: 2px;
+  position: relative;
+
+  // Subtle glow
+  &::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    color: $color-gold;
+    filter: blur(8px);
+    opacity: 0.5;
+    z-index: -1;
+  }
 }
 
 .cover-subtitle {
@@ -96,32 +227,57 @@
   color: $color-paper;
   margin: 0 0 2rem;
   opacity: 0.9;
+  letter-spacing: 1px;
 }
 
 .cover-owl {
   margin: 2rem 0;
+
   span {
     font-size: 2.5rem;
     display: block;
     animation: owlBounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
   }
+
   p {
     font-size: 0.9rem;
     color: $color-gold-light;
     font-style: italic;
     margin: 0.5rem 0 0;
+    opacity: 0.9;
   }
 }
 
 @keyframes owlBounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-3px) rotate(-2deg);
+  }
+  75% {
+    transform: translateY(-3px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(0deg);
+  }
 }
 
 .cover-ornament {
   color: $color-gold;
   font-size: 1.25rem;
   letter-spacing: 8px;
+  animation: sparkleOrnament 2s ease-in-out infinite;
+}
+
+@keyframes sparkleOrnament {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .cover-spine {
@@ -140,8 +296,9 @@
     top: 30%;
     bottom: 30%;
     width: 3px;
-    background: $color-gold;
+    background: linear-gradient(180deg, $color-gold, darken($color-gold, 10%), $color-gold);
     border-radius: 2px;
+    box-shadow: 0 0 8px rgba($color-gold, 0.5);
   }
 }
 
@@ -150,17 +307,54 @@
   color: $color-gold;
   font-family: $font-display;
   font-size: 1rem;
-  opacity: 0.8;
-  animation: fadeInUp 1s ease-out;
+  animation: hintPulse 2s ease-in-out infinite;
+  position: relative;
+  z-index: 1;
+
+  &::before,
+  &::after {
+    content: '✦';
+    margin: 0 0.5rem;
+    font-size: 0.75rem;
+    opacity: 0.6;
+  }
 }
 
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 0.8; transform: translateY(0); }
+@keyframes hintPulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
 }
 
 @media (max-width: 500px) {
-  .cover-front { width: 300px; height: 420px; }
-  .cover-title { font-size: 1.8rem; }
-  .cover-decoration { width: 40px; height: 40px; }
+  .cover-front {
+    width: 300px;
+    height: 420px;
+  }
+
+  .cover-title {
+    font-size: 1.8rem;
+  }
+
+  .cover-decoration {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cover-icon {
+    font-size: 3rem;
+  }
+
+  .landing-container {
+    &::before,
+    &::after {
+      width: 150px;
+      height: 150px;
+    }
+  }
 }

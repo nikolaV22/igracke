@@ -12,16 +12,18 @@
 
     @if (toys$ | async; as toys) {
       @if (toys.length > 0) {
-        <div class="toys-grid">
+        <div class="toys-grid stagger-container">
           @for (toy of toys; track toy.id) {
             <app-toy-card [toy]="toy" (addToCart)="onAddToCart($event)"></app-toy-card>
           }
         </div>
       } @else {
-        <div class="no-results">
-          <span class="no-results-icon">?</span>
-          <p>Nema igracaka koje odgovaraju filterima.</p>
-          <p class="hint">Probaj da promenis kriterijume pretrage.</p>
+        <div class="no-results animate-fade-in-up">
+          <div class="no-results-icon animate-float">
+            <span>🔍</span>
+          </div>
+          <h3>Nema igracaka koje odgovaraju filterima</h3>
+          <p class="hint">Probaj da promenis kriterijume pretrage ili resetuj filtere.</p>
         </div>
       }
     }

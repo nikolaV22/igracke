@@ -1,13 +1,15 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () => import('./pages/landing/landing').then(m => m.LandingComponent)
+    loadComponent: () => import('./pages/home/home').then(m => m.HomeComponent)
   },
   {
     path: 'home',
-    loadComponent: () => import('./pages/home/home').then(m => m.HomeComponent)
+    redirectTo: '',
+    pathMatch: 'full'
   },
   {
     path: 'kingdom/:id',
@@ -23,11 +25,21 @@ export const routes: Routes = [
   },
   {
     path: 'cart',
-    loadComponent: () => import('./pages/cart/cart').then(m => m.CartComponent)
+    loadComponent: () => import('./pages/cart/cart').then(m => m.CartComponent),
+    canActivate: [authGuard]
   },
   {
     path: 'profile',
-    loadComponent: () => import('./pages/profile/profile').then(m => m.ProfileComponent)
+    loadComponent: () => import('./pages/profile/profile').then(m => m.ProfileComponent),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'login',
+    loadComponent: () => import('./pages/login/login').then(m => m.LoginComponent)
+  },
+  {
+    path: 'register',
+    loadComponent: () => import('./pages/register/register').then(m => m.RegisterComponent)
   },
   { path: '**', redirectTo: '' }
 ];
