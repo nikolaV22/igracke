@@ -1,0 +1,68 @@
+@use 'variables' as *;
+
+// Book open animation
+@keyframes bookOpen {
+  0% {
+    transform: perspective(1500px) rotateY(-30deg) scale(0.9);
+    opacity: 0;
+  }
+  100% {
+    transform: perspective(1500px) rotateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+// Card hover effect
+@keyframes cardLift {
+  0% {
+    transform: translateY(0);
+    box-shadow: $shadow-card;
+  }
+  100% {
+    transform: translateY(-8px);
+    box-shadow: $shadow-card-hover;
+  }
+}
+
+// Owl bounce
+@keyframes owlBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+// Glow pulse for kingdoms
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 0 5px $color-gold); }
+  50% { filter: drop-shadow(0 0 15px $color-gold); }
+}
+
+// Fade in up
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Animation classes
+.animate-book-open {
+  animation: bookOpen 0.8s ease-out;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.animate-owl-bounce {
+  animation: owlBounce 2s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  &:hover {
+    animation: glowPulse 1.5s ease-in-out infinite;
+  }
+}
