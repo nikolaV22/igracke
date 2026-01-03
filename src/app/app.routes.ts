@@ -9,5 +9,9 @@ export const routes: Routes = [
     path: 'home',
     loadComponent: () => import('./pages/home/home').then(m => m.HomeComponent)
   },
+  {
+    path: 'kingdom/:id',
+    loadComponent: () => import('./pages/category/category').then(m => m.CategoryComponent)
+  },
   { path: '**', redirectTo: '' }
 ];

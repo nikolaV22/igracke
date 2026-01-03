@@ -1,0 +1,29 @@
+<app-book-layout [currentPage]="3" [leftPageTitle]="kingdomIcon + ' Filteri'">
+  <div leftPage>
+    <app-owl-helper [message]="owlMessage"></app-owl-helper>
+    <app-search-filter
+      (filterChange)="onFilterChange($event)"
+      (filterReset)="onFilterReset()">
+    </app-search-filter>
+  </div>
+
+  <div rightPage>
+    <h2 class="chapter-title">{{ kingdomIcon }} {{ kingdomName }}</h2>
+
+    @if (toys$ | async; as toys) {
+      @if (toys.length > 0) {
+        <div class="toys-grid">
+          @for (toy of toys; track toy.id) {
+            <app-toy-card [toy]="toy" (addToCart)="onAddToCart($event)"></app-toy-card>
+          }
+        </div>
+      } @else {
+        <div class="no-results">
+          <span class="no-results-icon">?</span>
+          <p>Nema igracaka koje odgovaraju filterima.</p>
+          <p class="hint">Probaj da promenis kriterijume pretrage.</p>
+        </div>
+      }
+    }
+  </div>
+</app-book-layout>
