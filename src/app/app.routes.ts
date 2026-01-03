@@ -7,7 +7,7 @@ export const routes: Routes = [
   },
   {
     path: 'home',
-    loadComponent: () => import('./pages/landing/landing').then(m => m.LandingComponent)
-    // TODO: Replace with actual home component when implemented
-  }
+    loadComponent: () => import('./pages/home/home').then(m => m.HomeComponent)
+  },
+  { path: '**', redirectTo: '' }
 ];

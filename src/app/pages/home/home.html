@@ -1,0 +1,37 @@
+<app-book-layout [currentPage]="1">
+  <div leftPage>
+    <app-owl-helper message="Dobrodosao u Carobnu Kutiju! Izaberi kraljevstvo ili pretrazi igracke."></app-owl-helper>
+
+    <div class="search-section">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Pretrazi sve igracke</mat-label>
+        <input matInput [(ngModel)]="searchQuery" (keyup.enter)="onSearch()" placeholder="Sta trazis?">
+        <button mat-icon-button matSuffix (click)="onSearch()">
+          <mat-icon>search</mat-icon>
+        </button>
+      </mat-form-field>
+    </div>
+
+    <div class="quick-links">
+      <h3 class="section-title">Brzi filteri</h3>
+      <a [routerLink]="['/search']" [queryParams]="{ageMax: 3}" class="quick-link">Za bebe (0-3)</a>
+      <a [routerLink]="['/search']" [queryParams]="{ageMin: 3, ageMax: 6}" class="quick-link">Za malisane (3-6)</a>
+      <a [routerLink]="['/search']" [queryParams]="{ageMin: 6, ageMax: 12}" class="quick-link">Za skolarce (6-12)</a>
+      <a [routerLink]="['/search']" [queryParams]="{ratingMin: 4}" class="quick-link">Najbolje ocenjene</a>
+    </div>
+  </div>
+
+  <div rightPage>
+    <h2 class="chapter-title">Mapa Kraljevstava</h2>
+
+    <div class="kingdom-grid">
+      @for (kingdom of kingdoms; track kingdom.id) {
+        <a [routerLink]="['/kingdom', kingdom.id]" class="kingdom-card">
+          <span class="kingdom-icon">{{ kingdom.icon }}</span>
+          <h3 class="kingdom-name">{{ kingdom.name }}</h3>
+          <p class="kingdom-desc">{{ kingdom.description }}</p>
+        </a>
+      }
+    </div>
+  </div>
+</app-book-layout>
