@@ -1,0 +1,145 @@
+@use '../../styles/variables' as *;
+
+.back-btn {
+  margin-bottom: 1rem;
+  color: $color-text-light;
+}
+
+.toy-image-container {
+  border-radius: $card-radius;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+  margin-bottom: 1.5rem;
+}
+
+.toy-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.toy-rating-large {
+  text-align: center;
+  .rating-text {
+    display: block;
+    margin-top: 0.5rem;
+    color: $color-text-light;
+    font-size: 0.9rem;
+  }
+}
+
+.toy-chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.toy-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: $color-text;
+  margin-bottom: 1.5rem;
+}
+
+mat-divider {
+  margin: 1.5rem 0;
+}
+
+.toy-details {
+  margin-bottom: 1.5rem;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed rgba($color-text, 0.1);
+
+  .label {
+    color: $color-text-light;
+    font-size: 0.9rem;
+  }
+  .value {
+    font-weight: 600;
+    color: $color-text;
+  }
+}
+
+.toy-price-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: rgba($color-gold, 0.1);
+  border-radius: $card-radius;
+  margin-bottom: 1.5rem;
+
+  .price {
+    font-family: $font-display;
+    font-size: 2rem;
+    font-weight: 700;
+    color: $color-burgundy;
+  }
+
+  .reserve-btn {
+    mat-icon { margin-right: 0.5rem; }
+  }
+}
+
+.reviews-section {
+  .section-title {
+    font-family: $font-display;
+    font-size: 1.25rem;
+    color: $color-text;
+    margin-bottom: 1rem;
+  }
+}
+
+.review-card {
+  background: rgba($color-paper-dark, 0.3);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+
+  .reviewer-name {
+    font-weight: 600;
+    color: $color-text;
+  }
+  .reviewer-type {
+    font-size: 0.8rem;
+    color: $color-text-light;
+  }
+}
+
+.review-comment {
+  font-style: italic;
+  color: $color-text;
+  margin: 0.5rem 0;
+}
+
+.review-date {
+  font-size: 0.75rem;
+  color: $color-text-light;
+}
+
+.no-reviews {
+  color: $color-text-light;
+  font-style: italic;
+  text-align: center;
+  padding: 2rem;
+}
+
+.not-found {
+  text-align: center;
+  padding: 3rem;
+  .icon { font-size: 4rem; display: block; margin-bottom: 1rem; }
+  p { color: $color-text-light; margin-bottom: 1rem; }
+}

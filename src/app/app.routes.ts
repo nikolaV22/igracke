@@ -17,5 +17,9 @@ export const routes: Routes = [
     path: 'search',
     loadComponent: () => import('./pages/search/search').then(m => m.SearchComponent)
   },
+  {
+    path: 'toy/:id',
+    loadComponent: () => import('./pages/toy-detail/toy-detail').then(m => m.ToyDetailComponent)
+  },
   { path: '**', redirectTo: '' }
 ];

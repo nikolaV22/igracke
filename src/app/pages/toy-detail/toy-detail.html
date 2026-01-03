@@ -1,0 +1,83 @@
+@if (toy$ | async; as toy) {
+  <app-book-layout [currentPage]="7">
+    <div leftPage>
+      <button mat-button class="back-btn" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon> Nazad
+      </button>
+
+      <div class="toy-image-container">
+        <img [src]="toy.imageUrl" [alt]="toy.name" class="toy-image">
+      </div>
+
+      <div class="toy-rating-large">
+        <app-review-stars [rating]="toy.rating" size="large" [readonly]="true"></app-review-stars>
+        <span class="rating-text">{{ toy.rating }} / 5 ({{ toy.reviews.length }} recenzija)</span>
+      </div>
+    </div>
+
+    <div rightPage>
+      <h2 class="chapter-title">{{ toy.name }}</h2>
+
+      <div class="toy-chips">
+        <mat-chip>{{ getTypeName(toy) }}</mat-chip>
+        <mat-chip>{{ getTargetGroupName(toy) }}</mat-chip>
+        <mat-chip>{{ getAgeRange(toy) }}</mat-chip>
+      </div>
+
+      <p class="toy-description">{{ toy.description }}</p>
+
+      <mat-divider></mat-divider>
+
+      <div class="toy-details">
+        <div class="detail-row">
+          <span class="label">Kraljevstvo:</span>
+          <span class="value">{{ getKingdomName(toy) }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Datum proizvodnje:</span>
+          <span class="value">{{ formatDate(toy.productionDate) }}</span>
+        </div>
+      </div>
+
+      <div class="toy-price-section">
+        <span class="price">{{ toy.price | number }} RSD</span>
+        <button mat-raised-button color="primary" class="reserve-btn" (click)="onAddToCart(toy)">
+          <mat-icon>add_shopping_cart</mat-icon>
+          Rezervisi Igracku
+        </button>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <div class="reviews-section">
+        <h3 class="section-title">Recenzije korisnika</h3>
+
+        @if (toy.reviews.length > 0) {
+          @for (review of toy.reviews; track review.id) {
+            <div class="review-card">
+              <div class="review-header">
+                <span class="reviewer-name">{{ review.userName }}</span>
+                <span class="reviewer-type">({{ getReviewerTypeName(review.reviewerType) }})</span>
+                <app-review-stars [rating]="review.rating" size="small" [readonly]="true"></app-review-stars>
+              </div>
+              <p class="review-comment">{{ review.comment }}</p>
+              <span class="review-date">{{ formatDate(review.date) }}</span>
+            </div>
+          }
+        } @else {
+          <p class="no-reviews">Jos nema recenzija za ovu igracku.</p>
+        }
+      </div>
+    </div>
+  </app-book-layout>
+} @else {
+  <app-book-layout>
+    <div rightPage>
+      <div class="not-found">
+        <span class="icon">&#x1F989;</span>
+        <p>Igracka nije pronadjena.</p>
+        <button mat-raised-button (click)="goBack()">Nazad na pocetnu</button>
+      </div>
+    </div>
+  </app-book-layout>
+}
