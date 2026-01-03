@@ -1,0 +1,173 @@
+@use '../../styles/variables' as *;
+
+.book-container {
+  min-height: 100vh;
+  background: $color-background;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: $color-background-light;
+  border-bottom: 2px solid $color-gold;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+
+  .logo-icon { font-size: 2rem; }
+
+  .logo-text {
+    font-family: $font-display;
+    font-size: 1.5rem;
+    color: $color-gold;
+    font-weight: 600;
+  }
+}
+
+.header-nav {
+  display: flex;
+  gap: 1rem;
+
+  .nav-item {
+    color: $color-paper;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba($color-gold, 0.2);
+      color: $color-gold;
+    }
+
+    mat-icon {
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+    }
+  }
+}
+
+.book {
+  flex: 1;
+  display: flex;
+  margin: 2rem auto;
+  max-width: 1200px;
+  width: calc(100% - 4rem);
+  background: $color-paper;
+  border-radius: $book-radius;
+  box-shadow: $shadow-book;
+  position: relative;
+  min-height: 70vh;
+}
+
+.book-spine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  transform: translateX(-50%);
+  background: linear-gradient(to right, darken($color-paper, 8%), $color-paper 50%, darken($color-paper, 8%));
+  z-index: 2;
+
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    background: $color-gold;
+    border-radius: 50%;
+  }
+
+  &::before { top: 30px; }
+  &::after { bottom: 30px; }
+}
+
+.book-bookmarks {
+  position: absolute;
+  left: -20px;
+  top: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+
+  .bookmark {
+    width: 40px;
+    height: 50px;
+    background: $color-burgundy;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    text-decoration: none;
+    border-radius: 0 4px 4px 0;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+
+    &:hover, &.active {
+      width: 50px;
+      background: $color-gold;
+    }
+  }
+}
+
+.book-page {
+  flex: 1;
+  padding: $page-padding;
+  overflow-y: auto;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+
+  &.left-page {
+    border-right: 1px solid darken($color-paper, 10%);
+    max-width: 35%;
+  }
+
+  &.right-page {
+    max-width: 65%;
+    &.full-width { max-width: 100%; }
+  }
+}
+
+.book-footer {
+  text-align: center;
+  padding: 1rem;
+
+  .page-number {
+    font-family: $font-display;
+    color: $color-gold;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .book { flex-direction: column; }
+  .book-page {
+    &.left-page, &.right-page { max-width: 100%; }
+    &.left-page { border-right: none; border-bottom: 1px solid darken($color-paper, 10%); }
+  }
+  .book-spine { display: none; }
+  .book-bookmarks {
+    position: fixed;
+    left: 0;
+    top: auto;
+    bottom: 0;
+    flex-direction: row;
+    width: 100%;
+    justify-content: center;
+    background: $color-background-light;
+    padding: 0.5rem;
+    gap: 4px;
+    .bookmark { width: 40px; height: 40px; border-radius: 4px; }
+  }
+}

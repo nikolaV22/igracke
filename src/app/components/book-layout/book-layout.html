@@ -1,0 +1,60 @@
+<div class="book-container">
+  <header class="book-header">
+    <a routerLink="/home" class="logo">
+      <span class="logo-icon">📖</span>
+      <span class="logo-text">Čarobna Kutija</span>
+    </a>
+
+    <nav class="header-nav">
+      <a routerLink="/cart" class="nav-item" matTooltip="Čarobna Korpa">
+        <mat-icon [matBadge]="(cartCount$ | async) || 0" matBadgeColor="accent">
+          shopping_basket
+        </mat-icon>
+      </a>
+
+      @if (isLoggedIn$ | async) {
+        <a routerLink="/profile" class="nav-item" matTooltip="Moj Profil">
+          <mat-icon>account_circle</mat-icon>
+        </a>
+      } @else {
+        <a routerLink="/login" class="nav-item" matTooltip="Prijava">
+          <mat-icon>login</mat-icon>
+        </a>
+      }
+    </nav>
+  </header>
+
+  <main class="book animate-book-open">
+    <div class="book-spine"></div>
+
+    <aside class="book-bookmarks">
+      <a routerLink="/home" class="bookmark" matTooltip="Mapa Kraljevstava" routerLinkActive="active">🗺️</a>
+      <a routerLink="/kingdom/slagalice" class="bookmark" matTooltip="Kraljevstvo Slagalica" routerLinkActive="active">🧩</a>
+      <a routerLink="/kingdom/suma-figura" class="bookmark" matTooltip="Začarana Šuma" routerLinkActive="active">🌲</a>
+      <a routerLink="/kingdom/biblioteka" class="bookmark" matTooltip="Biblioteka Mudrosti" routerLinkActive="active">📚</a>
+      <a routerLink="/kingdom/dvorac" class="bookmark" matTooltip="Dvorac Imaginacije" routerLinkActive="active">🎭</a>
+      <a routerLink="/kingdom/vitezova-kula" class="bookmark" matTooltip="Vitezova Kula" routerLinkActive="active">⚔️</a>
+      <a routerLink="/kingdom/vilinska-livada" class="bookmark" matTooltip="Vilinska Livada" routerLinkActive="active">🧚</a>
+    </aside>
+
+    @if (showLeftPage) {
+      <section class="book-page left-page">
+        @if (leftPageTitle) {
+          <h2 class="chapter-title">{{ leftPageTitle }}</h2>
+        }
+        <ng-content select="[leftPage]"></ng-content>
+      </section>
+    }
+
+    <section class="book-page right-page" [class.full-width]="!showLeftPage">
+      @if (rightPageTitle) {
+        <h2 class="chapter-title">{{ rightPageTitle }}</h2>
+      }
+      <ng-content select="[rightPage]"></ng-content>
+    </section>
+  </main>
+
+  <footer class="book-footer">
+    <span class="page-number">◄ str. {{ currentPage }}-{{ currentPage + 1 }} ►</span>
+  </footer>
+</div>
