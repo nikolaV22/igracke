@@ -1,0 +1,38 @@
+<mat-card class="toy-card" [routerLink]="['/toy', toy.id]">
+  <div class="toy-image">
+    <img [src]="toy.imageUrl" [alt]="toy.name">
+    <div class="toy-badges">
+      <span class="badge age-badge" [matTooltip]="'Uzrast: ' + ageRange + ' godina'">
+        {{ ageRange }} god.
+      </span>
+    </div>
+  </div>
+
+  <mat-card-content>
+    <h3 class="toy-name">{{ toy.name }}</h3>
+
+    <div class="toy-rating">
+      <span class="stars">
+        @for (star of getStars(toy.rating); track star) {
+          <mat-icon>{{ star }}</mat-icon>
+        }
+      </span>
+      <span class="rating-count">({{ toy.reviews.length }})</span>
+    </div>
+
+    <div class="toy-chips">
+      <mat-chip>{{ typeName }}</mat-chip>
+      <mat-chip>{{ targetGroupName }}</mat-chip>
+    </div>
+
+    <p class="toy-description">{{ toy.description | slice:0:80 }}...</p>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <span class="toy-price">{{ toy.price | number }} RSD</span>
+    <button mat-raised-button color="primary" (click)="onAddToCart($event)" matTooltip="Dodaj u korpu">
+      <mat-icon>add_shopping_cart</mat-icon>
+      Rezervisi
+    </button>
+  </mat-card-actions>
+</mat-card>
