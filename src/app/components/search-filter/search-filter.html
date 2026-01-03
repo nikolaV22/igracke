@@ -1,0 +1,84 @@
+<div class="filter-container">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Pretrazi po nazivu</mat-label>
+    <input matInput [(ngModel)]="filter.name" (ngModelChange)="onFilterChange()" placeholder="Naziv igracke...">
+    <mat-icon matPrefix>search</mat-icon>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Opis sadrzi</mat-label>
+    <input matInput [(ngModel)]="filter.description" (ngModelChange)="onFilterChange()" placeholder="Kljucne reci...">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Tip igracke</mat-label>
+    <mat-select [(ngModel)]="filter.type" (ngModelChange)="onFilterChange()">
+      <mat-option [value]="undefined">Svi tipovi</mat-option>
+      @for (type of toyTypes; track type.value) {
+        <mat-option [value]="type.value">{{ type.label }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Ciljna grupa</mat-label>
+    <mat-select [(ngModel)]="filter.targetGroup" (ngModelChange)="onFilterChange()">
+      <mat-option [value]="undefined">Sve grupe</mat-option>
+      @for (group of targetGroups; track group.value) {
+        <mat-option [value]="group.value">{{ group.label }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <div class="filter-group">
+    <label class="filter-label">Uzrast (godine)</label>
+    <div class="age-inputs">
+      <mat-form-field appearance="outline">
+        <mat-label>Od</mat-label>
+        <input matInput type="number" [(ngModel)]="filter.ageMin" (ngModelChange)="onFilterChange()" min="0" max="99">
+      </mat-form-field>
+      <span>-</span>
+      <mat-form-field appearance="outline">
+        <mat-label>Do</mat-label>
+        <input matInput type="number" [(ngModel)]="filter.ageMax" (ngModelChange)="onFilterChange()" min="0" max="99">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <label class="filter-label">Cena (RSD)</label>
+    <div class="price-inputs">
+      <mat-form-field appearance="outline">
+        <mat-label>Min</mat-label>
+        <input matInput type="number" [(ngModel)]="filter.priceMin" (ngModelChange)="onFilterChange()" min="0">
+      </mat-form-field>
+      <span>-</span>
+      <mat-form-field appearance="outline">
+        <mat-label>Max</mat-label>
+        <input matInput type="number" [(ngModel)]="filter.priceMax" (ngModelChange)="onFilterChange()" min="0">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Minimalna ocena</mat-label>
+    <mat-select [(ngModel)]="filter.ratingMin" (ngModelChange)="onFilterChange()">
+      <mat-option [value]="undefined">Sve ocene</mat-option>
+      <mat-option [value]="4">4+ zvezde</mat-option>
+      <mat-option [value]="3">3+ zvezde</mat-option>
+      <mat-option [value]="2">2+ zvezde</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Datum proizvodnje od</mat-label>
+    <input matInput [matDatepicker]="picker" [(ngModel)]="filter.productionDateFrom" (ngModelChange)="onFilterChange()">
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+
+  <button mat-stroked-button class="reset-btn" (click)="onReset()">
+    <mat-icon>clear</mat-icon>
+    Resetuj filtere
+  </button>
+</div>
