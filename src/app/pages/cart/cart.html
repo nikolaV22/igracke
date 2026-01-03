@@ -1,0 +1,108 @@
+<app-book-layout [currentPage]="9" leftPageTitle="Korpa">
+  <div leftPage>
+    <app-owl-helper message="Ovo su tvoje rezervisane igracke! Ovde mozes pratiti njihov status."></app-owl-helper>
+
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>Ukupno artikala:</span>
+        <strong>{{ itemCount$ | async }}</strong>
+      </div>
+      <div class="summary-total">
+        <span>Ukupna cena:</span>
+        <strong class="total-price">{{ totalPrice$ | async | number }} RSD</strong>
+      </div>
+    </div>
+
+    <div class="status-legend">
+      <h4>Legenda statusa:</h4>
+      <div class="legend-item">
+        <span class="status-badge rezervisano">{{ getStatusIcon('rezervisano') }}</span> Rezervisano
+      </div>
+      <div class="legend-item">
+        <span class="status-badge pristiglo">{{ getStatusIcon('pristiglo') }}</span> Pristiglo
+      </div>
+      <div class="legend-item">
+        <span class="status-badge otkazano">{{ getStatusIcon('otkazano') }}</span> Otkazano
+      </div>
+    </div>
+  </div>
+
+  <div rightPage>
+    <h2 class="chapter-title">Carobna Korpa</h2>
+
+    @if (cartItems$ | async; as items) {
+      @if (items.length > 0) {
+        <div class="cart-items">
+          @for (item of items; track item.id) {
+            <div class="cart-item" [class.otkazano]="item.status === 'otkazano'">
+              <img [src]="item.toy.imageUrl" [alt]="item.toy.name" class="item-image">
+
+              <div class="item-info">
+                <h4 class="item-name">
+                  <a [routerLink]="['/toy', item.toy.id]">{{ item.toy.name }}</a>
+                </h4>
+                <p class="item-price">{{ item.toy.price | number }} RSD</p>
+
+                <div class="item-status">
+                  <span class="status-badge" [class]="item.status">
+                    {{ getStatusIcon(item.status) }} {{ getStatusName(item.status) }}
+                  </span>
+                </div>
+
+                @if (item.userRating) {
+                  <div class="item-rated">
+                    <span>Tvoja ocena:</span>
+                    <app-review-stars [rating]="item.userRating" size="small" [readonly]="true"></app-review-stars>
+                  </div>
+                }
+              </div>
+
+              <div class="item-actions">
+                @if (canEdit(item)) {
+                  <mat-form-field appearance="outline" class="quantity-field">
+                    <mat-label>Kolicina</mat-label>
+                    <input matInput type="number" [ngModel]="item.quantity"
+                           (ngModelChange)="onQuantityChange(item, $event)" min="1">
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="status-field">
+                    <mat-label>Status</mat-label>
+                    <mat-select [ngModel]="item.status" (ngModelChange)="onStatusChange(item, $event)">
+                      @for (status of statuses; track status) {
+                        <mat-option [value]="status">
+                          {{ getStatusIcon(status) }} {{ getStatusName(status) }}
+                        </mat-option>
+                      }
+                    </mat-select>
+                  </mat-form-field>
+                }
+
+                @if (canRate(item)) {
+                  <div class="rate-section">
+                    <span>Oceni:</span>
+                    <app-review-stars [rating]="0" [readonly]="false" (ratingChange)="onRate(item, $event)"></app-review-stars>
+                  </div>
+                }
+
+                @if (canDelete(item)) {
+                  <button mat-icon-button color="warn" (click)="onDelete(item)" matTooltip="Ukloni iz korpe">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="empty-cart">
+          <span class="empty-icon">Prazna korpa</span>
+          <p>Tvoja korpa je prazna.</p>
+          <a mat-raised-button color="primary" routerLink="/home">
+            <mat-icon>explore</mat-icon>
+            Istrazi igracke
+          </a>
+        </div>
+      }
+    }
+  </div>
+</app-book-layout>
