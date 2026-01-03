@@ -13,5 +13,9 @@ export const routes: Routes = [
     path: 'kingdom/:id',
     loadComponent: () => import('./pages/category/category').then(m => m.CategoryComponent)
   },
+  {
+    path: 'search',
+    loadComponent: () => import('./pages/search/search').then(m => m.SearchComponent)
+  },
   { path: '**', redirectTo: '' }
 ];

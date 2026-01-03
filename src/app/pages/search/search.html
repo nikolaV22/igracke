@@ -1,0 +1,31 @@
+<app-book-layout [currentPage]="5" leftPageTitle="Pretraga">
+  <div leftPage>
+    <app-owl-helper [message]="owlMessage"></app-owl-helper>
+    <app-search-filter
+      (filterChange)="onFilterChange($event)"
+      (filterReset)="onFilterReset()">
+    </app-search-filter>
+  </div>
+
+  <div rightPage>
+    <h2 class="chapter-title">Rezultati Pretrage</h2>
+
+    @if (toys$ | async; as toys) {
+      <p class="results-count">Pronadjeno: {{ toys.length }} igracaka</p>
+
+      @if (toys.length > 0) {
+        <div class="toys-grid">
+          @for (toy of toys; track toy.id) {
+            <app-toy-card [toy]="toy" (addToCart)="onAddToCart($event)"></app-toy-card>
+          }
+        </div>
+      } @else {
+        <div class="no-results">
+          <span class="no-results-icon">?</span>
+          <p>Mudra Sova nije pronasla nijednu igracku.</p>
+          <p class="hint">Probaj da promenis kriterijume pretrage.</p>
+        </div>
+      }
+    }
+  </div>
+</app-book-layout>
