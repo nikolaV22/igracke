@@ -25,5 +25,9 @@ export const routes: Routes = [
     path: 'cart',
     loadComponent: () => import('./pages/cart/cart').then(m => m.CartComponent)
   },
+  {
+    path: 'profile',
+    loadComponent: () => import('./pages/profile/profile').then(m => m.ProfileComponent)
+  },
   { path: '**', redirectTo: '' }
 ];

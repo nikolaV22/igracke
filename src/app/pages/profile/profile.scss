@@ -1,0 +1,108 @@
+@use '../../styles/variables' as *;
+
+.profile-avatar {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  .avatar-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $color-burgundy, $color-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+
+    span {
+      font-size: 2.5rem;
+      color: white;
+      font-family: $font-display;
+      font-weight: 700;
+    }
+  }
+
+  .user-name {
+    font-family: $font-display;
+    font-size: 1.25rem;
+    color: $color-text;
+    margin: 0 0 0.25rem;
+  }
+
+  .user-email {
+    font-size: 0.9rem;
+    color: $color-text-light;
+    margin: 0;
+  }
+}
+
+.profile-stats {
+  background: rgba($color-gold, 0.1);
+  padding: 1rem;
+  border-radius: $card-radius;
+  margin: 1.5rem 0;
+
+  h4 {
+    font-size: 0.9rem;
+    color: $color-text-light;
+    margin: 0 0 0.75rem;
+  }
+
+  .favorite-chips {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+
+    .chip {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.logout-btn {
+  width: 100%;
+  mat-icon { margin-right: 0.5rem; }
+}
+
+.chapter-title {
+  font-family: $font-display;
+  font-size: 1.5rem;
+  color: $color-burgundy;
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  mat-form-field { flex: 1; }
+}
+
+.full-width { width: 100%; }
+
+.save-btn {
+  margin-top: 1rem;
+  mat-icon { margin-right: 0.5rem; }
+}
+
+.not-logged-in {
+  text-align: center;
+  padding: 3rem;
+
+  .icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 1rem;
+    color: $color-burgundy;
+    font-family: $font-display;
+  }
+  p { color: $color-text-light; margin-bottom: 1.5rem; }
+}
+
+::ng-deep .mat-mdc-form-field-subscript-wrapper { display: none; }

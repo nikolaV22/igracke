@@ -1,0 +1,98 @@
+@if (user) {
+  <app-book-layout [currentPage]="11" leftPageTitle="Moj Profil">
+    <div leftPage>
+      <div class="profile-avatar">
+        <div class="avatar-circle">
+          <span>{{ user.firstName[0] }}{{ user.lastName[0] }}</span>
+        </div>
+        <h3 class="user-name">{{ user.firstName }} {{ user.lastName }}</h3>
+        <p class="user-email">{{ user.email }}</p>
+      </div>
+
+      <app-owl-helper message="Ovde mozes azurirati svoje podatke i omiljene kategorije!"></app-owl-helper>
+
+      <div class="profile-stats">
+        <h4>Omiljene kategorije:</h4>
+        <div class="favorite-chips">
+          @for (kingdom of user.favoriteKingdoms; track kingdom) {
+            <span class="chip">{{ getKingdomIcon(kingdom) }}</span>
+          }
+        </div>
+      </div>
+
+      <button mat-stroked-button color="warn" class="logout-btn" (click)="onLogout()">
+        <mat-icon>logout</mat-icon>
+        Odjavi se
+      </button>
+    </div>
+
+    <div rightPage>
+      <h2 class="chapter-title">Izmeni Profil</h2>
+
+      <form class="profile-form" (ngSubmit)="onSave()">
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Ime</mat-label>
+            <input matInput [(ngModel)]="editData.firstName" name="firstName" required>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Prezime</mat-label>
+            <input matInput [(ngModel)]="editData.lastName" name="lastName" required>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput [(ngModel)]="editData.email" name="email" type="email" required>
+          <mat-icon matPrefix>email</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Telefon</mat-label>
+          <input matInput [(ngModel)]="editData.phone" name="phone" required>
+          <mat-icon matPrefix>phone</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Adresa</mat-label>
+          <input matInput [(ngModel)]="editData.address" name="address" required>
+          <mat-icon matPrefix>home</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Omiljene vrste igracaka</mat-label>
+          <mat-select [(ngModel)]="editData.favoriteTypes" name="favoriteTypes" multiple>
+            @for (type of toyTypes; track type.value) {
+              <mat-option [value]="type.value">{{ type.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Omiljena kraljevstva</mat-label>
+          <mat-select [(ngModel)]="editData.favoriteKingdoms" name="favoriteKingdoms" multiple>
+            @for (kingdom of kingdoms; track kingdom.value) {
+              <mat-option [value]="kingdom.value">{{ kingdom.icon }} {{ kingdom.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" class="save-btn">
+          <mat-icon>save</mat-icon>
+          Sacuvaj Izmene
+        </button>
+      </form>
+    </div>
+  </app-book-layout>
+} @else {
+  <app-book-layout>
+    <div rightPage>
+      <div class="not-logged-in">
+        <span class="icon">Zakljucano</span>
+        <p>Moras biti prijavljen da vidis profil.</p>
+        <a mat-raised-button color="primary" routerLink="/login">Prijavi se</a>
+      </div>
+    </div>
+  </app-book-layout>
+}
